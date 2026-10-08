@@ -1,0 +1,1 @@
+{% if vehicle.photo %}<img class="vimg" src="{{ vehicle.photo.url }}" alt="{{ vehicle.name }}">{% else %}<span class="vimg">{% include "marketplace/_art.html" with type=vehicle.vehicle_type %}</span>{% endif %}

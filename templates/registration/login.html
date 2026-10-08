@@ -1,0 +1,17 @@
+{% extends "marketplace/base.html" %}
+{% block title %}Log in – Rydex{% endblock %}
+{% block content %}
+<section class="section"><div class="container narrow">
+  <h1 class="h1-sm">Log in</h1>
+  <form method="post" class="panel top-gap">
+    {% csrf_token %}
+    {% if form.non_field_errors %}<p class="field-error">Email or password is wrong. Check both and try again.</p>{% endif %}
+    {% include "marketplace/_field.html" with field=form.username %}
+    {% include "marketplace/_field.html" with field=form.password %}
+    <input type="hidden" name="next" value="{{ next }}">
+    <button class="btn btn-primary btn-block" type="submit">Log in</button>
+    <p class="hint">New to Rydex? <a href="{% url 'register' %}">Create an account</a>.<br>
+    Demo admin: admin@rydex.in / admin123. Demo owner: sourav@example.com / demo12345.</p>
+  </form>
+</div></section>
+{% endblock %}

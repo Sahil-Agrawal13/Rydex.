@@ -1,0 +1,42 @@
+{% extends "marketplace/base.html" %}
+{% load humanize %}
+{% block title %}My trips – Rydex{% endblock %}
+{% block content %}
+<section class="section"><div class="container">
+  <div class="section-head">
+    <h1 class="h1-sm">My trips</h1>
+    <p class="muted">{% if done %}{{ done }} completed trip{{ done|pluralize }}. {% endif %}
+      {% if profile.licence_verified %}Your licence is verified.{% elif profile.licence_number %}Your licence is waiting for Rydex verification.{% else %}Add your licence when you make your first booking.{% endif %}</p>
+  </div>
+  {% for b in bookings %}
+  <div class="item">
+    <div class="meta">
+      <div class="row"><strong>{{ b.vehicle.name }}</strong><span class="tag status-{{ b.status }}">{{ b.get_status_display }}</span></div>
+      <span class="muted small">{{ b.start|date:"j M, g:i A" }} to {{ b.end|date:"j M, g:i A" }}</span>
+      <span class="small">Paid ₹{{ b.paid_total|intcomma }} (rental ₹{{ b.rental_total|intcomma }} + deposit ₹{{ b.deposit_amount|intcomma }})</span>
+      {% if b.status == "returned" %}<p class="small">Waiting for the owner to check the vehicle.</p>{% endif %}
+      {% if b.status == "disputed" %}<p class="small">The owner reported damage. Rydex is reviewing the photos. Your deposit of ₹{{ b.deposit_amount|intcomma }} stays on hold until then.</p>{% endif %}
+      {% if b.status == "settled" %}<p class="small">Deposit refunded: <strong>₹{{ b.refund_amount|intcomma }}</strong>{% if b.damage_charge %} (damage charge ₹{{ b.damage_charge|intcomma }}){% endif %}.{% if b.rating %} You rated this trip {{ b.rating }} ★.{% endif %}</p>
+        {% if b.resolution_note %}<p class="small muted">Rydex note: {{ b.resolution_note }}</p>{% endif %}{% endif %}
+      {% if b.status == "cancelled" %}<p class="small">Refunded: <strong>₹{{ b.refund_amount|intcomma }}</strong>.</p>{% endif %}
+    </div>
+    <div class="actions">
+      {% if b.status == "booked" %}
+        <div>Handover PIN <span class="pin">{{ b.handover_pin }}</span><p class="hint">Give this PIN to the owner only when you collect the vehicle.</p></div>
+        <form method="post" action="{% url 'trip_cancel' b.pk %}" data-confirm="Cancel this booking? Cancelling within 24 hours of pick-up keeps the Rydex fee and gives the owner half the rental price.">{% csrf_token %}<button class="btn btn-danger btn-sm">Cancel booking</button></form>
+      {% elif b.status == "active" %}
+        <form method="post" action="{% url 'trip_return' b.pk %}" data-confirm="Confirm that you have returned the vehicle to the owner?">{% csrf_token %}<button class="btn btn-primary btn-sm">I have returned the vehicle</button></form>
+      {% elif b.status == "settled" and not b.rating %}
+        <form method="post" action="{% url 'trip_rate' b.pk %}" class="rate-form">{% csrf_token %}
+          <label for="r{{ b.pk }}" class="small">Rate this trip</label>
+          <select name="rating" id="r{{ b.pk }}">{% for n in rating_choices %}<option value="{{ n }}"{% if n == 5 %} selected{% endif %}>{{ n }} ★</option>{% endfor %}</select>
+          <button class="btn btn-outline btn-sm">Submit</button>
+        </form>
+      {% endif %}
+    </div>
+  </div>
+  {% empty %}
+  <div class="empty"><strong>No trips yet.</strong><p>Pick a vehicle and your booking will show up here.</p><a class="btn btn-primary" href="{% url 'browse' %}">Find a vehicle</a></div>
+  {% endfor %}
+</div></section>
+{% endblock %}

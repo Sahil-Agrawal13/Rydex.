@@ -1,0 +1,55 @@
+{% extends "marketplace/base.html" %}
+{% load humanize %}
+{% block title %}Owner dashboard – Rydex{% endblock %}
+{% block content %}
+<section class="section"><div class="container">
+  <div class="section-head row between">
+    <div><h1 class="h1-sm">Owner dashboard</h1><p class="muted">Your vehicles and the people renting them.</p></div>
+    <a class="btn btn-primary" href="{% url 'vehicle_new' %}">List a vehicle</a>
+  </div>
+  <div class="stats">
+    <div class="stat"><span class="muted small">Earned so far</span><strong>₹{{ earned|intcomma }}</strong></div>
+    <div class="stat"><span class="muted small">Coming up</span><strong>₹{{ coming|intcomma }}</strong></div>
+    <div class="stat"><span class="muted small">Vehicles listed</span><strong>{{ vehicles|length }}</strong></div>
+  </div>
+
+  <h2 class="h3">Bookings on your vehicles</h2>
+  {% for b in bookings %}
+  <div class="item">
+    <div class="meta">
+      <div class="row"><strong>{{ b.vehicle.name }}</strong><span class="tag status-{{ b.status }}">{{ b.get_status_display }}</span></div>
+      <span class="muted small">{{ b.renter.first_name|default:b.renter.username }}{% if b.renter.profile.licence_verified %} · Licence verified{% endif %}</span>
+      <span class="small">{{ b.start|date:"j M, g:i A" }} to {{ b.end|date:"j M, g:i A" }} · you receive ₹{{ b.base_amount|intcomma }}</span>
+      {% if b.status == "disputed" %}<p class="small">Claim sent to Rydex. We will contact you after verifying the photos.</p>{% endif %}
+      {% if b.status == "settled" %}<p class="small">You earned <strong>₹{{ b.owner_payout|intcomma }}</strong>{% if b.damage_charge %} (includes ₹{{ b.damage_charge|intcomma }} damage charge){% endif %}.</p>{% endif %}
+    </div>
+    <div class="actions">
+      {% if b.status == "booked" %}
+        <form method="post" action="{% url 'owner_handover' b.pk %}" class="pin-form">{% csrf_token %}
+          <label for="p{{ b.pk }}" class="small">Renter's PIN</label>
+          <input id="p{{ b.pk }}" name="pin" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" required>
+          <button class="btn btn-primary btn-sm">Hand over vehicle</button>
+        </form>
+      {% elif b.status == "returned" %}
+        <form method="post" action="{% url 'owner_satisfied' b.pk %}">{% csrf_token %}<button class="btn btn-primary btn-sm">Satisfied</button></form>
+        <a class="btn btn-danger btn-sm" href="{% url 'owner_damage' b.pk %}">Not satisfied</a>
+      {% endif %}
+    </div>
+  </div>
+  {% empty %}<div class="empty">No bookings yet. They appear here as soon as someone books.</div>{% endfor %}
+
+  <h2 class="h3 top-gap">Your vehicles</h2>
+  {% for v in vehicles %}
+  <div class="item">
+    <div class="meta">
+      <div class="row"><strong>{{ v.name }}</strong><span class="tag status-{{ v.status }}">{{ v.get_status_display }}</span></div>
+      <span class="muted small">{{ v.registration }} · ₹{{ v.price_per_day|intcomma }}/day · open {{ v.available_from|date:"j M Y" }} to {{ v.available_to|date:"j M Y" }}</span>
+    </div>
+    <div class="actions">
+      <a class="btn btn-outline btn-sm" href="{% url 'vehicle' v.pk %}">View</a>
+      <form method="post" action="{% url 'vehicle_remove' v.pk %}" data-confirm="Remove this listing?">{% csrf_token %}<button class="btn btn-danger btn-sm">Remove listing</button></form>
+    </div>
+  </div>
+  {% empty %}<div class="empty">You have not listed a vehicle yet.</div>{% endfor %}
+</div></section>
+{% endblock %}

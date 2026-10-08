@@ -1,0 +1,83 @@
+{% extends "marketplace/base.html" %}
+{% block content %}
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow">Peer-to-peer vehicle rental</p>
+      <h1>Ride what your neighbours <span class="underline">already own.</span></h1>
+      <p class="lead">Rent a scooty, bike or car by the hour or day from verified owners nearby. Own a vehicle that sits idle? List it on Rydex and earn while you study, work or travel.</p>
+      <div class="hero-actions">
+        <a href="{% url 'browse' %}" class="btn btn-primary">Browse vehicles</a>
+        <a href="{% url 'vehicle_new' %}" class="btn btn-outline">Earn from my vehicle</a>
+      </div>
+    </div>
+    <form class="search-card" method="get" action="{% url 'browse' %}">
+      <h2>When do you need it?</h2>
+      <div class="field-row">
+        {% include "marketplace/_field.html" with field=form.start %}
+        {% include "marketplace/_field.html" with field=form.end %}
+      </div>
+      {% include "marketplace/_field.html" with field=form.vehicle_type %}
+      <button type="submit" class="btn btn-primary btn-block">Check availability</button>
+    </form>
+  </div>
+  <div class="roadline" aria-hidden="true"></div>
+</section>
+
+<section class="trust-strip" aria-label="Why Rydex is safe">
+  <div class="container trust-grid">
+    <p><strong>Licence checked</strong> before every booking</p>
+    <p><strong>Refundable deposit</strong> held by Rydex</p>
+    <p><strong>Handover PIN</strong> so keys go to the right person</p>
+    <p><strong>Damage claims</strong> reviewed with photos</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head row between">
+      <h2>Available now</h2>
+      <a href="{% url 'browse' %}">See all vehicles</a>
+    </div>
+    {% if featured %}
+      <div class="vehicle-grid">{% for vehicle in featured %}{% include "marketplace/_vehicle_card.html" %}{% endfor %}</div>
+    {% else %}
+      <div class="empty">No vehicles are live yet. Be the first to <a href="{% url 'vehicle_new' %}">list one</a>.</div>
+    {% endif %}
+  </div>
+</section>
+
+<section class="section section-tint" id="how">
+  <div class="container">
+    <div class="section-head"><h2>Renting on Rydex</h2></div>
+    <ol class="steps">
+      <li><h3>Pick your time</h3><p>Enter pick-up and return times. You only see vehicles that are free for that exact window.</p></li>
+      <li><h3>Pay and get a PIN</h3><p>Pay the rental plus a refundable deposit. Share your PIN with the owner when you collect the vehicle.</p></li>
+      <li><h3>Return and relax</h3><p>The owner checks the vehicle. If all is well, your full deposit comes back.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="section" id="owners">
+  <div class="container owners-grid">
+    <div>
+      <h2>Got a vehicle that sits idle?</h2>
+      <p class="lead muted">List it for the days you don't use it. You set the price and keep all of it. Renters pay Rydex a 15% fee on top, so nothing is taken from you.</p>
+      <ul class="checklist">
+        <li>You choose the dates and the price</li>
+        <li>Renters are verified before they can book</li>
+        <li>A deposit of twice the rental protects you</li>
+        <li>Damage claims are reviewed with photos</li>
+      </ul>
+      <p><a class="btn btn-primary" href="{% url 'vehicle_new' %}">List your vehicle</a></p>
+    </div>
+    <div class="calc-card">
+      <h3>What could you earn?</h3>
+      <div class="field"><label for="calc-price">Your price per day (₹)</label><input type="number" id="calc-price" min="50" step="10" value="400"></div>
+      <div class="field"><label for="calc-days">Days rented per month: <strong id="calc-days-out">8</strong></label><input type="range" id="calc-days" min="1" max="30" value="8"></div>
+      <p class="calc-result"><span id="calc-total">₹3,200</span> <span class="muted">per month</span></p>
+      <p class="hint">An estimate only. Real earnings depend on how often your vehicle is booked.</p>
+    </div>
+  </div>
+</section>
+{% endblock %}

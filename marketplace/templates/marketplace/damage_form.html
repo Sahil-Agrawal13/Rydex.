@@ -1,0 +1,14 @@
+{% extends "marketplace/base.html" %}
+{% block title %}Report damage – Rydex{% endblock %}
+{% block content %}
+<section class="section"><div class="container narrow">
+  <h1 class="h1-sm">Report damage</h1>
+  <p class="muted">{{ booking.vehicle.name }}. Describe what is wrong and add a photo. Rydex reviews it and decides the damage charge. The renter's deposit stays on hold meanwhile.</p>
+  <form method="post" enctype="multipart/form-data" class="panel top-gap">
+    {% csrf_token %}
+    {% include "marketplace/_field.html" with field=form.description %}
+    {% include "marketplace/_field.html" with field=form.photo %}
+    <div class="row"><button class="btn btn-danger" type="submit">Send to Rydex</button><a class="btn btn-outline" href="{% url 'owner' %}">Cancel</a></div>
+  </form>
+</div></section>
+{% endblock %}

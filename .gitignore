@@ -1,0 +1,13 @@
+# Python
+venv/
+__pycache__/
+*.pyc
+
+# Local database and uploaded photos (never commit these)
+db.sqlite3
+media/
+
+# Secrets and editor files
+.env
+.vscode/
+.DS_Store
