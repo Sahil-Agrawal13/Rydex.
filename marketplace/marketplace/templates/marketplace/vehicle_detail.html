@@ -1,0 +1,61 @@
+{% extends "marketplace/base.html" %}
+{% load humanize %}
+{% block title %}{{ vehicle.name }} – Rydex{% endblock %}
+{% block content %}
+<div class="container detail-layout">
+  <div>
+    <div class="hero-image">{% include "marketplace/_vehicle_image.html" %}</div>
+    <div class="row between top-gap">
+      <h1 class="h1-sm">{{ vehicle.name }}</h1><span class="tag">{{ vehicle.get_vehicle_type_display }}</span>
+    </div>
+    <p class="muted">{{ vehicle.city }} ·
+      {% if vehicle.average_rating %}{{ vehicle.average_rating|floatformat:1 }} ★ from {{ vehicle.rating_count }} trip{{ vehicle.rating_count|pluralize }}{% else %}New listing{% endif %}
+      · Listed by {{ vehicle.owner.first_name|default:"owner" }}</p>
+    <p class="top-gap measure">{{ vehicle.description|default:"No description added." }}</p>
+    <div class="stat-row top-gap">
+      <div class="stat"><span class="muted small">Per day</span><strong>₹{{ vehicle.price_per_day|intcomma }}</strong></div>
+      <div class="stat"><span class="muted small">Per hour</span><strong>₹{{ vehicle.hourly_rate|intcomma }}</strong></div>
+      <div class="stat"><span class="muted small">Registration</span><strong>{{ vehicle.masked_registration }}</strong></div>
+    </div>
+    <h2 class="h3 top-gap">Availability</h2>
+    <p class="muted small">Open from {{ vehicle.available_from|date:"j M Y" }} to {{ vehicle.available_to|date:"j M Y" }}.</p>
+    {% if upcoming %}<div class="tags">{% for b in upcoming %}<span class="tag tag-amber">Booked {{ b.start|date:"j M, g:i A" }} to {{ b.end|date:"j M, g:i A" }}</span>{% endfor %}</div>
+    {% else %}<p class="small">No upcoming bookings.</p>{% endif %}
+  </div>
+
+  <aside class="panel sticky">
+    {% if vehicle.status != "approved" %}
+      <span class="tag tag-amber">Waiting for Rydex approval</span>
+      <p class="muted small top-gap">This listing becomes bookable once an admin approves it.</p>
+    {% elif is_owner %}
+      <strong>This is your vehicle.</strong>
+      <p class="muted small">Manage bookings from your owner dashboard.</p>
+      <a class="btn btn-outline" href="{% url 'owner' %}">Open owner dashboard</a>
+    {% else %}
+      <h2 class="h3">Book this vehicle</h2>
+      <form method="post" class="booking-form">
+        {% csrf_token %}
+        {% include "marketplace/_field.html" with field=form.start %}
+        {% include "marketplace/_field.html" with field=form.end %}
+        {% if form.licence_number %}{% include "marketplace/_field.html" with field=form.licence_number %}{% endif %}
+
+        {% if problem %}<p class="field-error">Not available. {{ problem }}</p>{% endif %}
+        {% if quote %}
+          <table class="quote">
+            <tr><td>Rental ({{ quote.hours }} hr)</td><td>₹{{ quote.base|intcomma }}</td></tr>
+            <tr><td>Rydex service fee (15%)</td><td>₹{{ quote.fee|intcomma }}</td></tr>
+            <tr class="strong"><td>Rental total</td><td>₹{{ quote.rental_total|intcomma }}</td></tr>
+            <tr class="muted"><td>Refundable deposit (2× rental)</td><td>₹{{ quote.deposit|intcomma }}</td></tr>
+            <tr class="strong"><td>Pay now</td><td>₹{{ quote.pay_now|intcomma }}</td></tr>
+          </table>
+        {% endif %}
+
+        {# Two submit buttons: one checks the price (GET), one books (POST). #}
+        <button class="btn btn-outline btn-block" type="submit" formmethod="get">Check price</button>
+        <button class="btn btn-primary btn-block top-gap-sm" type="submit" {% if problem or not quote %}disabled{% endif %}>Pay and book</button>
+        <p class="hint">Payment is simulated in this demo.{% if not user.is_authenticated %} You will be asked to log in to book.{% endif %}</p>
+      </form>
+    {% endif %}
+  </aside>
+</div>
+{% endblock %}

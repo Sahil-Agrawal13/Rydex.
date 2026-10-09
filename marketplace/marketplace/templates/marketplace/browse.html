@@ -1,0 +1,29 @@
+{% extends "marketplace/base.html" %}
+{% block title %}Find a vehicle – Rydex{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <h1 class="h1-sm">Find a vehicle</h1>
+      <p class="muted">{% if dated %}Showing vehicles free from {{ start|date:"j M, g:i A" }} to {{ end|date:"j M, g:i A" }}.{% else %}Choose your times to see only the vehicles that are free.{% endif %}</p>
+    </div>
+    <form class="panel filter-form" method="get">
+      {% if form.non_field_errors %}<p class="field-error">{{ form.non_field_errors.0 }}</p>{% endif %}
+      <div class="filter-grid">
+        {% include "marketplace/_field.html" with field=form.start %}
+        {% include "marketplace/_field.html" with field=form.end %}
+        {% include "marketplace/_field.html" with field=form.vehicle_type %}
+        <div class="field"><label>&nbsp;</label><button class="btn btn-primary btn-block" type="submit">Check availability</button></div>
+      </div>
+    </form>
+    {% if cards %}
+      <p class="muted small count">{{ cards|length }} vehicle{{ cards|length|pluralize }} found</p>
+      <div class="vehicle-grid">
+        {% for c in cards %}{% include "marketplace/_vehicle_card.html" with vehicle=c.vehicle quote=c.quote %}{% endfor %}
+      </div>
+    {% else %}
+      <div class="empty"><strong>No vehicles match.</strong><p>Try a different time window or vehicle type.</p></div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

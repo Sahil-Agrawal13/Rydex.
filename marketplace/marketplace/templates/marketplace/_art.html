@@ -1,0 +1,20 @@
+{# Illustration used when an owner has not uploaded a photo. Pass `type`. #}
+<svg viewBox="0 0 320 200" role="img" aria-label="{{ type|title }} illustration">
+  <rect width="320" height="200" fill="#eef3f6"/>
+  <path d="M0 178H320" stroke="#cfd8df" stroke-width="3" stroke-dasharray="14 10"/>
+  {% if type == "scooty" %}
+    <circle cx="95" cy="150" r="26" fill="#fff" stroke="#1c2b39" stroke-width="7"/><circle cx="240" cy="150" r="26" fill="#fff" stroke="#1c2b39" stroke-width="7"/>
+    <path d="M95 150H130Q150 150 158 128L166 104H214L226 150" fill="none" stroke="#1c2b39" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M214 104L222 70H246M222 70L212 66" fill="none" stroke="#1c2b39" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="120" y="92" width="52" height="14" rx="7" fill="#f2b705"/><path d="M150 128H206" stroke="#f2b705" stroke-width="12" stroke-linecap="round"/>
+  {% elif type == "car" %}
+    <circle cx="95" cy="150" r="26" fill="#fff" stroke="#1c2b39" stroke-width="7"/><circle cx="235" cy="150" r="26" fill="#fff" stroke="#1c2b39" stroke-width="7"/>
+    <path d="M50 150V120Q50 108 64 106L98 100L120 70H196L228 100L262 106Q276 108 276 120V150H262M121 150H209M50 150H69" fill="#f2b705" stroke="#1c2b39" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M126 100L141 78H165V100ZM175 100V78H193L212 100Z" fill="#fff" stroke="#1c2b39" stroke-width="5" stroke-linejoin="round"/>
+  {% else %}
+    <circle cx="88" cy="150" r="30" fill="#fff" stroke="#1c2b39" stroke-width="7"/><circle cx="246" cy="150" r="30" fill="#fff" stroke="#1c2b39" stroke-width="7"/>
+    <path d="M88 150L130 110H190L246 150M130 110L118 84H92M190 110L212 80H238" fill="none" stroke="#1c2b39" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M138 108Q150 84 188 90L196 108Z" fill="#f2b705" stroke="#1c2b39" stroke-width="5" stroke-linejoin="round"/>
+    <rect x="108" y="100" width="34" height="10" rx="5" fill="#1c2b39"/>
+  {% endif %}
+</svg>

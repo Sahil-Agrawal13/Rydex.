@@ -1,0 +1,20 @@
+{% extends "marketplace/base.html" %}
+{% load humanize %}
+{% block title %}Admin – Rydex{% endblock %}
+{% block content %}
+<section class="section"><div class="container">
+  <div class="section-head"><h1 class="h1-sm">Admin</h1><p class="muted">Track earnings, then use the admin portal to approve listings, verify licences and settle damage claims.</p></div>
+  <div class="stats">
+    <div class="stat"><span class="muted small">Rental value booked</span><strong>₹{{ stats.booked_total|intcomma }}</strong></div>
+    <div class="stat"><span class="muted small">Rydex fees earned</span><strong>₹{{ stats.fees|intcomma }}</strong></div>
+    <div class="stat"><span class="muted small">Deposits on hold</span><strong>₹{{ stats.held|intcomma }}</strong></div>
+    <div class="stat"><span class="muted small">Open damage claims</span><strong>{{ stats.claims }}</strong></div>
+  </div>
+  <div class="todo-grid">
+    <a class="panel todo" href="/admin/marketplace/vehicle/?status__exact=pending"><strong>{{ stats.pending }}</strong><span>listing{{ stats.pending|pluralize }} waiting for approval</span></a>
+    <a class="panel todo" href="/admin/marketplace/booking/?status__exact=disputed"><strong>{{ stats.claims }}</strong><span>damage claim{{ stats.claims|pluralize }} to settle</span></a>
+    <a class="panel todo" href="/admin/marketplace/profile/?licence_verified__exact=0"><strong>{{ stats.unverified }}</strong><span>licence{{ stats.unverified|pluralize }} to verify</span></a>
+    <a class="panel todo" href="/admin/marketplace/booking/"><strong>All</strong><span>bookings</span></a>
+  </div>
+</div></section>
+{% endblock %}

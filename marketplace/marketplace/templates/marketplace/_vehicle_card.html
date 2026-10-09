@@ -1,0 +1,14 @@
+{% load humanize %}
+{# One vehicle card. Needs: vehicle, optional quote, optional carry (query string) #}
+<a class="vcard" href="{% url 'vehicle' vehicle.pk %}{% if carry %}?{{ carry }}{% endif %}">
+  {% include "marketplace/_vehicle_image.html" %}
+  <div class="vbody">
+    <div class="row between"><strong>{{ vehicle.name }}</strong><span class="tag">{{ vehicle.get_vehicle_type_display }}</span></div>
+    <span class="muted small">{{ vehicle.city }} ·
+      {% if vehicle.average_rating %}{{ vehicle.average_rating|floatformat:1 }} ★ ({{ vehicle.rating_count }}){% else %}New listing{% endif %}</span>
+    <div class="vprice">
+      {% if quote %}<span class="price">₹{{ quote.rental_total|intcomma }}</span> <span class="muted small">for your trip</span>
+      {% else %}<span class="price">₹{{ vehicle.price_per_day|intcomma }}</span> <span class="muted small">per day</span>{% endif %}
+    </div>
+  </div>
+</a>

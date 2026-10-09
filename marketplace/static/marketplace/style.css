@@ -28,6 +28,14 @@
   --blue-bg: #15191e;
   --green-bg: #111d1a;
 
+  /* Readable text colours for badges, messages and errors on dark surfaces
+     (each is at least 4.5:1 against the soft backgrounds above) */
+  --text-amber: #e8c36a;
+  --text-blue: #8fb4f0;
+  --text-green: #6fd3b2;
+  --text-red: #ff9aa2;
+  --text-crimson: #e5646f;
+
   /* Premium silver */
   --silver: #b8bdc5;
   --silver-light: #d7d9dd;
@@ -55,7 +63,7 @@ h2 { font-size: clamp(1.5rem, 3vw, 2.1rem); font-weight: 700; }
 p { margin: 0 0 .6em; }
 a { color: var(--teal); }
 img { max-width: 100%; display: block; }
-:focus-visible { outline: 3px solid #2450a3; outline-offset: 2px; }
+:focus-visible { outline: 3px solid var(--text-blue); outline-offset: 2px; }
 .muted { color: var(--muted); }
 .small { font-size: .875rem; }
 .skip { position: absolute; left: -999px; } .skip:focus { left: 8px; top: 8px; background: #fff; padding: 8px 12px; z-index: 99; }
@@ -110,18 +118,12 @@ img { max-width: 100%; display: block; }
   text-decoration: none;
 }
 
-.logo-mark {
-  width: 28px;
-  height: 10px;
-  border-radius: 2px;
-
-  background: repeating-linear-gradient(
-    90deg,
-    var(--road) 0 8px,
-    transparent 8px 12px
-  );
-
-  box-shadow: 0 0 14px rgba(167, 25, 37, 0.35);
+/* Logo image: pure white PNG on a transparent background.
+   Change the height here to make the logo bigger or smaller. */
+.logo-img {
+  display: block;
+  height: 44px;
+  width: auto;
 }
 
 .main-nav {
@@ -316,25 +318,25 @@ label {
 .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 .hint { font-size: .82rem; color: var(--muted); margin-top: 4px; }
 .has-error input, .has-error select, .has-error textarea { border-color: var(--red); }
-.field-error { color: var(--red); font-size: .88rem; font-weight: 500; margin: 4px 0 0; }
+.field-error { color: var(--text-red); font-size: .88rem; font-weight: 500; margin: 4px 0 0; }
 
 /* ===== 7. COMPONENTS ===== */
 .panel { background: #fff; border: 1.5px solid var(--line); border-radius: var(--radius); padding: 20px; }
 .sticky { position: sticky; top: 90px; align-self: start; }
 .tag { display: inline-block; padding: 2px 10px; border-radius: 99px; font-size: .78rem; font-weight: 600; background: var(--tint); }
-.tag-amber, .status-active, .status-returned, .status-pending { background: var(--amber-bg); color: #7a5a00; }
-.status-booked { background: var(--blue-bg); color: #2450a3; }
-.status-settled, .status-approved { background: var(--green-bg); color: var(--teal); }
-.status-disputed, .status-cancelled, .status-rejected { background: var(--red-bg); color: var(--red); }
+.tag-amber, .status-active, .status-returned, .status-pending { background: var(--amber-bg); color: var(--text-amber); }
+.status-booked { background: var(--blue-bg); color: var(--text-blue); }
+.status-settled, .status-approved { background: var(--green-bg); color: var(--text-green); }
+.status-disputed, .status-cancelled, .status-rejected { background: var(--red-bg); color: var(--text-red); }
 .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
 .empty { border: 2px dashed var(--line); border-radius: var(--radius); padding: 32px; text-align: center; color: var(--muted); }
 .empty .btn { margin-top: 12px; }
 .pin { font-family: var(--display); font-size: 1.6rem; letter-spacing: .25em; background: var(--amber-bg); border-radius: 8px; padding: 2px 14px; display: inline-block; }
 .messages { margin-top: 16px; }
 .msg { padding: 12px 16px; border-radius: 10px; margin-bottom: 8px; font-weight: 500; transition: opacity .4s; }
-.msg-success { background: var(--green-bg); color: #0a4f4f; }
-.msg-error { background: var(--red-bg); color: var(--red); }
-.msg-info { background: var(--blue-bg); color: #1e437f; }
+.msg-success { background: var(--green-bg); color: var(--text-green); }
+.msg-error { background: var(--red-bg); color: var(--text-red); }
+.msg-info { background: var(--blue-bg); color: var(--text-blue); }
 .msg.is-hidden { opacity: 0; pointer-events: none; height: 0; padding: 0; margin: 0; overflow: hidden; }
 
 .quote { width: 100%; border-collapse: collapse; margin: 8px 0 14px; }
@@ -432,7 +434,7 @@ label {
 /* ===== 8. PAGES ===== */
 .hero { padding: 56px 0 0; }
 .hero-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 44px; align-items: center; }
-.eyebrow { font-weight: 600; font-size: .85rem; letter-spacing: .08em; text-transform: uppercase; color: var(--teal); }
+.eyebrow { font-weight: 600; font-size: .85rem; letter-spacing: .08em; text-transform: uppercase; color: var(--text-crimson); }
 .underline { background: linear-gradient(transparent 62%, var(--road) 62% 90%, transparent 90%); }
 .lead { font-size: 1.15rem; max-width: 48ch; margin-top: 18px; }
 .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 26px; }
@@ -560,6 +562,7 @@ label {
   .sticky { position: static; }
 }
 @media (max-width: 700px) {
+  .logo-img { height: 36px; }
   .menu-toggle { display: inline-flex; background: none; border: 1.5px solid var(--ink); border-radius: 8px; padding: 8px 14px; font: 600 .95rem var(--body); cursor: pointer; }
   .main-nav { display: none; width: 100%; flex-direction: column; align-items: stretch; padding-bottom: 12px; }
   .main-nav.is-open { display: flex; }
@@ -635,16 +638,18 @@ textarea:focus {
   box-shadow: 0 0 0 2px rgba(110, 15, 22, 0.2);
 }
 
-/* Buttons */
-button,
-.btn {
+/* Buttons
+   The .btn, .btn-primary and .btn-danger styles in section 5 do the work.
+   Only a plain <button> with no class needs a fallback here. Styling .btn
+   again at this point would flatten every variant into the same crimson. */
+button:not([class]) {
   background: var(--road);
   color: #ffffff;
   border: 1px solid var(--road);
+  cursor: pointer;
 }
 
-button:hover,
-.btn:hover {
+button:not([class]):hover {
   background: var(--red);
   border-color: var(--red);
 }
